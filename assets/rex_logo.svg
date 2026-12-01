@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe7a2"/><stop offset=".52" stop-color="#f8c64e"/><stop offset="1" stop-color="#9a5716"/></linearGradient>
+ <radialGradient id="b"><stop stop-color="#2b1809"/><stop offset="1" stop-color="#080604"/></radialGradient>
+</defs>
+<rect x="8" y="8" width="496" height="496" rx="92" fill="url(#b)" stroke="url(#g)" stroke-width="12"/>
+<path d="M256 52 300 103 365 94 380 159 437 193 411 256 437 319 380 353 365 418 300 409 256 460 212 409 147 418 132 353 75 319 101 256 75 193 132 159 147 94 212 103Z" fill="none" stroke="url(#g)" stroke-width="9" opacity=".9"/>
+<path d="M151 170h210v34l-137 136h137v35H151v-34l137-136H151z" fill="url(#g)"/>
+<text x="256" y="430" text-anchor="middle" fill="#ffe7a2" font-family="Arial,sans-serif" font-size="34" font-weight="900" letter-spacing="8">REX</text>
+</svg>

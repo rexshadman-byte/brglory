@@ -24,7 +24,7 @@ import uuid
 import warnings
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
-from rex_guest_gen import AccountGenerator
+from guest_generator import AccountGenerator
 
 if sys.platform == "win32":
     try:

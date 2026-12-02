@@ -2,7 +2,7 @@
 # ==============================================================================
 #  REX  BR RANK GLORY — Master Web System & Core Automation
 # ==============================================================================
-
+from generator.guest_generator import AccountGenerator
 import asyncio
 import base64
 import hashlib

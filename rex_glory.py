@@ -599,7 +599,15 @@ def _current_user(request):
     token = request.cookies.get("session")
     if not token or token not in _sessions:
         return None
-    return _sessions[token]
+    session = _sessions[token]
+    # Immediately invalidate regular user sessions when an admin bans the account.
+    if not session.get("is_admin"):
+        username = str(session.get("username", "")).strip().lower()
+        user_rec = load_users().get(username, {})
+        if user_rec.get("banned") or user_rec.get("is_banned"):
+            _sessions.pop(token, None)
+            return None
+    return session
 
 
 # ==================== TEAMS STORAGE ====================
@@ -2688,6 +2696,8 @@ async def api_login(request):
     user_rec = users.get(u)
     if not user_rec or user_rec.get("password") != _hash_password(p):
         return aiohttp.web.json_response({"ok": False, "error": "Invalid credentials"})
+    if user_rec.get("banned") or user_rec.get("is_banned"):
+        return aiohttp.web.json_response({"ok": False, "error": "Your account has been banned"})
     tok = _make_session_token()
     _sessions[tok] = {"username": u, "is_admin": user_rec.get("is_admin", False)}
     resp = aiohttp.web.json_response({"ok": True, "is_admin": user_rec.get("is_admin", False)})
@@ -3242,11 +3252,39 @@ async def api_admin_users(request):
     if not s or not s.get("is_admin"):
         return aiohttp.web.json_response({"ok": False, "error": "Unauthorized"})
     out = [
-        {"username": k, "credits": v.get("credits", 0), "guilds": v.get("guilds", []), "created": v.get("created", 0)}
+        {
+            "username": k,
+            "credits": v.get("credits", 0),
+            "guilds": v.get("guilds", []),
+            "created": v.get("created", 0),
+            "banned": bool(v.get("banned") or v.get("is_banned")),
+            "device_id": v.get("device_id", ""),
+        }
         for k, v in load_users().items()
     ]
     out.sort(key=lambda x: x.get("created", 0), reverse=True)
     return aiohttp.web.json_response({"ok": True, "users": out})
+
+
+async def api_admin_user_ban(request):
+    s = _current_user(request)
+    if not s or not s.get("is_admin"):
+        return aiohttp.web.json_response({"ok": False, "error": "Unauthorized"})
+    try:
+        body = await request.json()
+        username = str(body.get("username", "")).strip().lower()
+        banned = bool(body.get("banned", False))
+        if not username:
+            return aiohttp.web.json_response({"ok": False, "error": "Username required"})
+        users = load_users()
+        if username not in users:
+            return aiohttp.web.json_response({"ok": False, "error": "User not found"})
+        users[username]["banned"] = banned
+        users[username]["banned_at"] = time.time() if banned else None
+        save_users(users)
+        return aiohttp.web.json_response({"ok": True, "username": username, "banned": banned})
+    except Exception as e:
+        return aiohttp.web.json_response({"ok": False, "error": str(e)})
 
 
 async def api_admin_add_credits(request):
@@ -3389,6 +3427,7 @@ def create_web_app() -> aiohttp.web.Application:
     app.router.add_post("/api/admin/coupon/create", api_admin_create_coupon)
     app.router.add_get("/api/admin/coupons", api_admin_coupons)
     app.router.add_get("/api/admin/users", api_admin_users)
+    app.router.add_post("/api/admin/user/ban", api_admin_user_ban)
     app.router.add_post("/api/admin/credits/add", api_admin_add_credits)
     app.router.add_get("/api/admin/notices", api_admin_notices)
     app.router.add_post("/api/admin/notice/create", api_admin_notice_create)

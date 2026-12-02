@@ -4,36 +4,73 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080604">
-<title>REX SHADMAN — Login & Register</title>
+<title>REX SHADMAN — Login &amp; Register</title>
+<link rel="icon" href="https://i.postimg.cc/KzJq5JMr/channels4-profile.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
 :root{
   --bg:#080604;--card:#140e07;--card2:#0d0905;--line:#5b3e1c;--line2:#8a5b20;
-  --gold:#f8c64e;--gold2:#ffe7a2;--amber:#d88a20;--green:#34d399;--red:#ff5a5f;
-  --text:#fff4dc;--dim:#d6c5a6;--muted:#9f8966
+  --gold:#f8c64e;--gold2:#ffe7a2;--amber:#d88a20;--green:#34d399;--red:#ff5a5f;--cyan:#4bd8d0;
+  --tg-blue:#24A1DE;--tg-blue2:#0088cc;
+  --text:#fff4dc;--dim:#d6c5a6;--muted:#9f8966;
+  --logo-url:url('https://i.postimg.cc/KzJq5JMr/channels4-profile.jpg');
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,sans-serif}
+
+/* Custom Mini Logo Cursor (Desktop only) */
+@media (pointer:fine){
+  body,a,button,.tab-btn,.submit-btn,.tg-btn{cursor:none}
+  input{cursor:text}
+  #rex-cursor{
+    position:fixed;left:0;top:0;width:24px;height:24px;border-radius:50%;
+    background:var(--logo-url) center/cover no-repeat;
+    border:1.5px solid var(--gold);
+    box-shadow:0 0 12px rgba(248,198,78,.65),0 0 22px rgba(216,138,32,.45);
+    pointer-events:none;z-index:99999;opacity:0;
+    transform:translate(-50%,-50%);
+    transition:width .16s ease,height .16s ease,border-color .16s ease,box-shadow .16s ease,opacity .2s ease;
+    will-change:transform;
+  }
+  #rex-cursor.visible{opacity:1}
+  #rex-cursor.hovering{
+    width:32px;height:32px;border-color:var(--gold2);
+    box-shadow:0 0 16px rgba(255,231,162,.9),0 0 28px rgba(75,216,208,.45);
+  }
+  #rex-cursor.clicking{
+    width:20px;height:20px;border-color:var(--cyan);
+    box-shadow:0 0 18px rgba(75,216,208,.95);
+  }
+}
+@media (pointer:coarse){
+  #rex-cursor{display:none}
+}
+
 html,body{
   min-height:100vh;
   background:
     radial-gradient(ellipse at 50% 0%,rgba(168,62,18,.28),transparent 48%),
     radial-gradient(ellipse at 85% 90%,rgba(248,198,78,.08),transparent 45%),
     var(--bg);
-  color:var(--text);display:flex;align-items:center;justify-content:center;padding:20px
+  color:var(--text);display:flex;align-items:center;justify-content:center;padding:20px;
 }
 .auth-box{
-  width:100%;max-width:410px;
+  width:100%;max-width:415px;
   background:linear-gradient(155deg,#211408,#100b07);
   border:1px solid var(--line2);border-radius:20px;padding:30px 26px;
-  box-shadow:0 30px 80px rgba(0,0,0,.92)
+  box-shadow:0 30px 80px rgba(0,0,0,.92);
+  animation:cardPop .45s cubic-bezier(.22,1,.36,1) both;
 }
+@keyframes cardPop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
 .brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}
 .brand-ic{
   width:56px;height:56px;border-radius:14px;border:2px solid var(--gold);
-  background:#080604;overflow:hidden;box-shadow:0 0 26px rgba(248,198,78,.32);flex-shrink:0
+  background:#080604;overflow:hidden;box-shadow:0 0 26px rgba(248,198,78,.32);flex-shrink:0;
+  animation:floatLogo 3.4s ease-in-out infinite;
 }
 .brand-ic img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes floatLogo{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .brand-title{font-family:Orbitron,sans-serif;font-size:18px;font-weight:900;letter-spacing:1.4px;color:var(--gold2)}
 .brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.8px;text-transform:uppercase;font-weight:800;margin-top:3px}
 
@@ -43,15 +80,17 @@ html,body{
 }
 .tab-btn{
   padding:10px;border:0;border-radius:9px;background:transparent;color:var(--dim);
-  font-size:12px;font-weight:800;letter-spacing:.6px;cursor:pointer;transition:.18s
+  font-size:12px;font-weight:800;letter-spacing:.6px;transition:all .2s ease
 }
+.tab-btn:hover{color:var(--gold2)}
 .tab-btn.active{
   background:linear-gradient(100deg,var(--gold2),var(--amber));
-  color:#211103;font-weight:900
+  color:#211103;font-weight:900;box-shadow:0 4px 14px rgba(216,138,32,.3)
 }
 
 .form-pane{display:none}
-.form-pane.active{display:block}
+.form-pane.active{display:block;animation:fadePane .25s ease}
+@keyframes fadePane{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 
 .field{position:relative;margin-bottom:13px}
 .field label{
@@ -66,24 +105,59 @@ html,body{
 .input-wrap input{
   width:100%;padding:13px 42px 13px 40px;border-radius:11px;
   border:1px solid #60431f;background:#090604;color:var(--text);
-  font-size:13.5px;outline:none;transition:.18s
+  font-size:13.5px;outline:none;transition:border-color .18s,box-shadow .18s
 }
-.input-wrap input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(248,198,78,.12)}
+.input-wrap input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(248,198,78,.14)}
 .toggle-pw{
   position:absolute;right:8px;top:50%;transform:translateY(-50%);
   width:32px;height:32px;border:0;background:transparent;color:var(--dim);
-  cursor:pointer;display:grid;place-items:center
+  display:grid;place-items:center
 }
 
 .submit-btn{
+  position:relative;overflow:hidden;
   width:100%;padding:14px;border:1px solid #ffe6a1;border-radius:11px;
   background:linear-gradient(100deg,var(--gold2),var(--amber));
   color:#211103;font-size:12.5px;font-weight:900;letter-spacing:1.4px;
-  text-transform:uppercase;cursor:pointer;display:flex;align-items:center;
-  justify-content:center;gap:8px;margin-top:6px;transition:.18s
+  text-transform:uppercase;display:flex;align-items:center;
+  justify-content:center;gap:8px;margin-top:6px;
+  transition:transform .18s,box-shadow .22s,filter .18s;
 }
-.submit-btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.submit-btn::after,.tg-btn::after{
+  content:"";position:absolute;top:0;left:-120%;width:70%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);
+  transform:skewX(-22deg);transition:left .5s ease;pointer-events:none;
+}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(248,198,78,.36);filter:brightness(1.04)}
+.submit-btn:hover::after,.tg-btn:hover::after{left:140%}
+.submit-btn:active,.tg-btn:active{transform:translateY(0) scale(.98)}
 .submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+/* Big Blue Telegram Channel Button */
+.tg-section{margin-top:16px}
+.tg-btn{
+  position:relative;overflow:hidden;
+  width:100%;padding:14px 16px;border-radius:12px;
+  background:linear-gradient(115deg,var(--tg-blue),var(--tg-blue2));
+  border:1px solid rgba(125,211,252,.55);
+  color:#ffffff;text-decoration:none;
+  font-family:Orbitron,Inter,sans-serif;font-size:14.5px;font-weight:900;
+  letter-spacing:1.5px;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 8px 26px rgba(36,161,222,.36);
+  transition:transform .18s ease,box-shadow .22s ease,filter .18s ease;
+}
+.tg-btn i{font-size:20px;filter:drop-shadow(0 0 6px rgba(255,255,255,.45))}
+.tg-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 32px rgba(36,161,222,.58);
+  filter:brightness(1.06);
+}
+
+.device-note{
+  margin-top:10px;text-align:center;font:700 10.5px JetBrains Mono,monospace;
+  color:var(--muted);letter-spacing:.3px;
+}
 
 .msg{
   margin-top:12px;padding:10px 12px;border-radius:10px;
@@ -93,18 +167,19 @@ html,body{
 .msg.ok{display:block;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.38);color:var(--green)}
 
 .foot-links{
-  margin-top:18px;padding-top:14px;border-top:1px solid #3c2912;
+  margin-top:16px;padding-top:14px;border-top:1px solid #3c2912;
   display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--muted)
 }
-.foot-links a{color:var(--gold);text-decoration:none;font-weight:700}
-.foot-links a:hover{text-decoration:underline}
+.foot-links a{color:var(--gold);text-decoration:none;font-weight:700;transition:color .16s}
+.foot-links a:hover{color:var(--gold2);text-decoration:underline}
 </style>
 </head>
 <body>
+<div id="rex-cursor" aria-hidden="true"></div>
 
 <div class="auth-box">
   <div class="brand">
-    <div class="brand-ic"><img src="/assets/rex_logo.png" alt="REX SHADMAN"></div>
+    <div class="brand-ic"><img src="https://i.postimg.cc/KzJq5JMr/channels4-profile.jpg" alt="REX SHADMAN"></div>
     <div>
       <div class="brand-title">REX SHADMAN</div>
       <div class="brand-sub">Royal Guild &amp; Bot Hub</div>
@@ -161,9 +236,18 @@ html,body{
         <input id="r-confirm" type="password" placeholder="Repeat password" autocomplete="new-password" required>
       </div>
     </div>
-    <button class="submit-btn" id="r-btn" type="submit"><i class="fa-solid fa-crown"></i> Create Account</button>
+    <button class="submit-btn" id="r-btn" type="submit"><i class="fa-solid fa-crown"></i> Create Account (12 Credits)</button>
     <div class="msg" id="r-msg"></div>
   </form>
+
+  <!-- BIG BLUE TELEGRAM BUTTON -->
+  <div class="tg-section">
+    <a class="tg-btn" href="https://t.me/rexshadmanapi" target="_blank" rel="noopener noreferrer">
+      <i class="fa-brands fa-telegram"></i>
+      <span>TELEGRAM</span>
+    </a>
+    <div class="device-note"><i class="fa-solid fa-shield-halved"></i> 1 Device = 1 Account Policy Active</div>
+  </div>
 
   <div class="foot-links">
     <span>REX SHADMAN Engine</span>
@@ -172,6 +256,62 @@ html,body{
 </div>
 
 <script>
+/* Mini Logo Cursor Controller */
+(() => {
+  const cur = document.getElementById("rex-cursor");
+  if (!cur || !window.matchMedia("(pointer:fine)").matches) return;
+  let tx = 0, ty = 0, cx = 0, cy = 0, active = false;
+
+  document.addEventListener("mousemove", e => {
+    tx = e.clientX; ty = e.clientY;
+    if (!active) { cx = tx; cy = ty; active = true; }
+    cur.classList.add("visible");
+    const hoverEl = e.target.closest("a,button,.tab-btn,.submit-btn,.tg-btn");
+    cur.classList.toggle("hovering", !!hoverEl);
+  }, { passive: true });
+
+  document.addEventListener("mouseleave", () => cur.classList.remove("visible"));
+  document.addEventListener("mousedown", () => cur.classList.add("clicking"));
+  document.addEventListener("mouseup", () => cur.classList.remove("clicking"));
+
+  function tick() {
+    cx += (tx - cx) * 0.24;
+    cy += (ty - cy) * 0.24;
+    cur.style.left = cx.toFixed(1) + "px";
+    cur.style.top = cy.toFixed(1) + "px";
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+
+/* Persistent One-Device Lock ID */
+function getDeviceId(){
+  const KEY = "rex_device_lock_id_v1";
+  let id = localStorage.getItem(KEY);
+  if(!id){
+    const m = document.cookie.match(/(?:^|;\s*)rex_dev_id=([^;]+)/);
+    if(m) id = decodeURIComponent(m[1]);
+  }
+  if(!id){
+    const raw = [
+      navigator.userAgent,
+      navigator.language,
+      screen.width + "x" + screen.height,
+      Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+      Math.random().toString(36).slice(2) + Date.now().toString(36)
+    ].join("|");
+    let h = 0;
+    for(let i = 0; i < raw.length; i++){
+      h = ((h << 5) - h) + raw.charCodeAt(i);
+      h |= 0;
+    }
+    id = "REXDEV-" + Math.abs(h).toString(16).toUpperCase() + "-" + Date.now().toString(36).toUpperCase();
+  }
+  localStorage.setItem(KEY, id);
+  document.cookie = "rex_dev_id=" + encodeURIComponent(id) + "; path=/; max-age=31536000; SameSite=Lax";
+  return id;
+}
+
 function switchAuthTab(tab, btn){
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
   if(btn) btn.classList.add("active");
@@ -197,19 +337,28 @@ async function handleLogin(e){
   e.preventDefault();
   const username = document.getElementById("l-user").value.trim();
   const password = document.getElementById("l-pass").value;
+  const device_id = getDeviceId();
+  const boundUser = localStorage.getItem("rex_bound_username");
   const msg = document.getElementById("l-msg");
   const btn = document.getElementById("l-btn");
   msg.className = "msg";
-  btn.disabled = true;
 
+  if(boundUser && boundUser.toLowerCase() !== username.toLowerCase()){
+    msg.className = "msg err";
+    msg.innerText = "This device is locked to account: " + boundUser;
+    return;
+  }
+
+  btn.disabled = true;
   try{
     const r = await fetch("/api/auth/login", {
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({username, password})
+      body: JSON.stringify({username, password, device_id})
     });
     const d = await r.json();
     if(d.ok){
+      localStorage.setItem("rex_bound_username", username);
       msg.className = "msg ok";
       msg.innerText = "Login successful! Redirecting...";
       setTimeout(()=> location.href = "/dashboard", 350);
@@ -230,10 +379,17 @@ async function handleRegister(e){
   const username = document.getElementById("r-user").value.trim();
   const password = document.getElementById("r-pass").value;
   const confirm = document.getElementById("r-confirm").value;
+  const device_id = getDeviceId();
+  const boundUser = localStorage.getItem("rex_bound_username");
   const msg = document.getElementById("r-msg");
   const btn = document.getElementById("r-btn");
   msg.className = "msg";
 
+  if(boundUser){
+    msg.className = "msg err";
+    msg.innerText = "Only 1 account allowed per device! Already registered: " + boundUser;
+    return;
+  }
   if(username.length < 3){
     msg.className = "msg err";
     msg.innerText = "Username must be at least 3 characters.";
@@ -255,12 +411,13 @@ async function handleRegister(e){
     const r = await fetch("/api/auth/register", {
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({username, password})
+      body: JSON.stringify({username, password, device_id, initial_credits: 12})
     });
     const d = await r.json();
     if(d.ok){
+      localStorage.setItem("rex_bound_username", username);
       msg.className = "msg ok";
-      msg.innerText = "Account created! Redirecting...";
+      msg.innerText = "Account created with 12 Credits! Redirecting...";
       setTimeout(()=> location.href = "/dashboard", 400);
     } else {
       msg.className = "msg err";
@@ -275,10 +432,14 @@ async function handleRegister(e){
 }
 
 (async function checkAlreadyLoggedIn(){
+  getDeviceId();
   try{
     const r = await fetch("/api/auth/me");
     const d = await r.json();
-    if(d.ok) location.href = "/dashboard";
+    if(d.ok){
+      if(d.username) localStorage.setItem("rex_bound_username", d.username);
+      location.href = "/dashboard";
+    }
   }catch(_){}
 })();
 </script>

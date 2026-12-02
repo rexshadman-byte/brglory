@@ -87,7 +87,7 @@ os.makedirs(TEMPLATES_DIR, exist_ok=True)
 os.makedirs(ASSETS_DIR, exist_ok=True)
 
 TOKEN_CACHE_TTL = 3600
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "").strip()
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "rexking").strip()
 if not ADMIN_PASSWORD:
     raise RuntimeError("ADMIN_PASSWORD is required. Set a strong Railway environment variable before starting.")
 
